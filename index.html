@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admission Enquiry Form</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: #f5f7fa;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 30px auto;
+            background: #fff;
+            padding: 35px 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border-top: 4px solid #2c3e50;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h2 {
+            margin: 0;
+            color: #2c3e50;
+            font-size: 26px;
+        }
+
+        .header p {
+            color: #7f8c8d;
+            margin-top: 8px;
+            font-size: 15px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 18px;
+        }
+
+        .form-group {
+            flex: 1;
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            font-size: 14px;
+            color: #34495e;
+        }
+
+        label span {
+            color: #e74c3c;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid #dce1e7;
+            border-radius: 6px;
+            font-size: 15px;
+            box-sizing: border-box;
+            transition: border 0.3s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+
+        .radio-group label {
+            font-weight: normal;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 0;
+        }
+
+        button {
+            background: #2c3e50;
+            color: white;
+            padding: 13px 30px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #34495e;
+        }
+
+        button:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+        }
+
+        .msg {
+            padding: 12px;
+            border-radius: 6px;
+            text-align: center;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        @media (max-width: 600px) {
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .container {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h2>Admission Enquiry Form</h2>
+            <p>Please fill out the form below and we will get back to you shortly</p>
+        </div>
+
+        <form id="admissionForm">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Student Name <span>*</span></label>
+                    <input type="text" name="student_name" placeholder="Enter full name" required>
+                </div>
+                <div class="form-group">
+                    <label>Date of Birth <span>*</span></label>
+                    <input type="date" name="dob" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Parent/Guardian Name <span>*</span></label>
+                    <input type="text" name="parent_name" placeholder="Enter parent name" required>
+                </div>
+                <div class="form-group">
+                    <label>Mobile Number <span>*</span></label>
+                    <input type="tel" name="mobile" placeholder="10 digit number" pattern="[0-9]{10}" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" name="email" placeholder="your@email.com">
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Seeking Admission For <span>*</span></label>
+                    <select name="course" required>
+                        <option value="" disabled selected>Select Course/Class</option>
+                        <option value="BCA">MCA - Master of Computer Applications</option>
+                        <option value="BCA">MBA - Maste of Business Administration</option>
+                        <option value="BCA">BCA - Bachelor of Computer Applications</option>
+                        <option value="BBA">BBA - Bachelor of Business Admin</option>
+                        <option value="BCom">B.Com - Bachelor of Commerce</option>
+                        <option value="BSc IT">B.Sc IT</option>
+                        <option value="Class 11">Class 11th</option>
+                        <option value="Class 12">Class 12th</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Previous Qualification <span>*</span></label>
+                    <select name="qualification" required>
+                        <option value="" disabled selected>Select Last Passed</option>
+                        <option value="10th">10th Pass</option>
+                        <option value="12th">12th Pass</option>
+                        <option value="Graduation">Graduation</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>How did you hear about us?</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="source" value="Website"> Website</label>
+                    <label><input type="radio" name="source" value="Friend"> Friend</label>
+                    <label><input type="radio" name="source" value="Social Media"> Social Media</label>
+                    <label><input type="radio" name="source" value="Newspaper"> Newspaper</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Your Query/Message</label>
+                <textarea name="message"
+                    placeholder="Any specific questions regarding admission, fees, hostel etc."></textarea>
+            </div>
+
+            <button type="submit" id="submitBtn">Submit Enquiry</button>
+            <div class="msg success" id="successMsg">Enquiry submitted successfully! We will contact you soon.</div>
+            <div class="msg error" id="errorMsg">Something went wrong. Please try again.</div>
+        </form>
+    </div>
+
+    <script>
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxMMsAmusvoz810NC-fKW6Bwk_A9Cu4KEWFWO8EArureMoURnIlEgf3y__5stn_4m_u/exec';
+
+        document.getElementById('admissionForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const submitBtn = document.getElementById('submitBtn');
+            const successMsg = document.getElementById('successMsg');
+            const errorMsg = document.getElementById('errorMsg');
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting...';
+            successMsg.style.display = 'none';
+            errorMsg.style.display = 'none';
+
+            fetch(SCRIPT_URL, {
+                method: 'POST',
+                body: new FormData(this)
+            })
+                .then(response => response.text())
+                .then(data => {
+                    if (data === 'success') {
+                        successMsg.style.display = 'block';
+                        document.getElementById('admissionForm').reset();
+                    } else {
+                        errorMsg.style.display = 'block';
+                    }
+                })
+                .catch(() => {
+                    errorMsg.style.display = 'block';
+                })
+                .finally(() => {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Submit Enquiry';
+                });
+        });
+    </script>
+</body>
+
+</html>
